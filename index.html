@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Phaser Vocab Game</title>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    #game-container {
+      margin: 0 auto;
+    }
+    #score-display {
+      margin-top: 10px;
+      font-size: 20px;
+    }
+    #missed-words {
+      margin-top: 20px;
+    }
+    /* Number pad buttons 10% bigger */
+    #number-pad button {
+      width: 66px;   /* was 60px */
+      height: 44px;  /* was 40px */
+      margin: 5px;
+      font-size: 20px; /* was 18px */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Phaser will render the game here -->
+  <div id="game-container"></div>
+
+  <!-- Score display -->
+  <div id="score-display">Score: 0</div>
+
+  <!-- Missed words list -->
+  <div id="missed-words" style="display:none;">
+    <h3>Missed Words</h3>
+    <ul id="missed-list"></ul>
+  </div>
+
+  <!-- Number Pad outside the play screen -->
+  <div id="number-pad">
+    <button onclick="handleNumberPadInput(1)">1</button>
+    <button onclick="handleNumberPadInput(2)">2</button>
+    <button onclick="handleNumberPadInput(3)">3</button><br>
+    <button onclick="handleNumberPadInput(4)">4</button>
+    <button onclick="handleNumberPadInput(5)">5</button>
+    <button onclick="handleNumberPadInput(6)">6</button><br>
+    <button onclick="handleNumberPadInput(7)">7</button>
+    <button onclick="handleNumberPadInput(8)">8</button>
+    <button onclick="handleNumberPadInput(9)">9</button><br>
+    <button onclick="handleNumberPadInput('Clear')">Clear</button>
+    <button onclick="handleNumberPadInput(0)">0</button>
+    <button onclick="handleNumberPadInput('Enter')">Enter</button>
+  </div>
+
+  <!-- Restart button -->
+  <button id="restart-btn">Restart</button>
+  
+  <!-- Leaderboard -->
+<div id="leaderboard" style="margin-top:20px;">
+  <h3>Leaderboard</h3>
+  <ol id="leaderboard-list"></ol>
+</div>
+
+
+  <!-- Link to external JS -->
+  <script src="game.js"></script>
+
+</body>
+</html>
